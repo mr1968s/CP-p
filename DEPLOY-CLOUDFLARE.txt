@@ -1,0 +1,18 @@
+راهنمای استقرار — Cloudflare (Workers Static Assets)
+====================================================
+فقط این فایل را آپلود کنید:  TradeDesigner-v21_4-WORKERS-upload.zip
+(ZIP سورس «source» برای داشبورد نیست؛ آن را آپلود نکنید.)
+
+داشبورد: Workers & Pages → Create → Upload your static files (Drag and drop)
+  ۱) ZIP را بکشید (حدود ۳۲ فایل: index.html، sw.js، _headers، *.js، icons/ ...)
+  ۲) نام Worker را بنویسید → Deploy
+  ۳) آدرس: https://<name>.<account>.workers.dev
+
+نکات
+  - _routes.json و _worker.js در این مسیر پشتیبانی نمی‌شوند و در ZIP نیستند.
+  - برنامه بدون پروکسی کار می‌کند و داده را مستقیم از صرافی‌ها می‌گیرد (نیاز به اینترنت آزاد).
+  - iPhone: Safari → Share → Add to Home Screen.
+  - هر بار فایل‌ها را عوض کردید، مقدار CACHE در sw.js را عوض کنید.
+
+اختیاری (آزمایشی): پروکسی /api با Wrangler
+  npm run deploy:proxy      (از wrangler.proxy.toml و _worker.js استفاده می‌کند)

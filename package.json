@@ -1,0 +1,13 @@
+{
+  "name": "trade-designer-pro-max",
+  "version": "21.4.0",
+  "private": true,
+  "scripts": {
+    "test": "node tests/calc.test.mjs && node tests/structure.test.mjs && node tests/integration.test.mjs && node tests/paper-engine.test.mjs && node tests/regression.test.mjs && node tests/mtf-confluence.test.mjs && node tests/orderbook.test.mjs && node tests/calc-validation.test.mjs && node tests/worker.test.mjs && node tests/onchain.test.mjs",
+    "check": "node --check app.js && node --check calc.js && node --check structure.js && node --check master.js && node --check pro.js && node --check quality.js && node --check paper.js && node --check paper-engine.js && node --check onchain.js && node --check mtf-confluence.js && node --check orderbook.js && node --check chart.js && node --check correlation.js && node --check extras.js && node --check i18n.js && node --check sw.js && node --check _worker.js",
+    "build": "node scripts/build.mjs",
+    "preview": "npx wrangler dev",
+    "deploy": "npm run build && npx wrangler deploy",
+    "deploy:proxy": "npm run build && npx wrangler deploy -c wrangler.proxy.toml"
+  }
+}

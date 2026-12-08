@@ -1,0 +1,196 @@
+/* glass.css — تم شیشه‌ای نیمه‌مات (Glassmorphism) */
+:root{
+  --glass:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+  --glass-bd:rgba(255,255,255,.16);
+  --glass-hi:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.04);
+  --glass-sh:0 12px 34px rgba(2,8,24,.42);
+  --ac2:#22D3EE;--ac3:#8B5CF6;
+}
+html{background:#050E22}
+html::before{
+  content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(520px 420px at 85% 6%,rgba(34,211,238,.42),transparent 62%),
+    radial-gradient(560px 460px at 6% 34%,rgba(139,92,246,.38),transparent 64%),
+    radial-gradient(620px 520px at 78% 82%,rgba(37,99,235,.46),transparent 62%),
+    radial-gradient(420px 360px at 12% 92%,rgba(16,185,129,.22),transparent 64%),
+    linear-gradient(180deg,#071634,#050E22 70%);
+  filter:saturate(125%);
+}
+body{background:transparent!important}
+
+/* نوار بالا */
+.topbar{
+  position:sticky;top:calc(-10px - var(--st));z-index:40;margin:0 -12px 12px;
+  padding:calc(10px + var(--st)) 12px 10px;
+  background:linear-gradient(180deg,rgba(7,18,42,.62),rgba(7,18,42,.30));
+  backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);
+  border-bottom:1px solid var(--glass-bd);
+}
+.logo{width:42px;height:42px;border-radius:14px;padding:0;background:linear-gradient(145deg,rgba(34,211,238,.9),rgba(59,130,246,.9) 55%,rgba(139,92,246,.9));box-shadow:0 8px 22px rgba(34,211,238,.35),var(--glass-hi);color:#fff}
+.logo svg{width:26px;height:26px}
+.brand h1{letter-spacing:-.2px}
+.pill{background:rgba(255,255,255,.08);border:1px solid var(--glass-bd);color:#BFE9FF;box-shadow:var(--glass-hi)}
+.lang-switch{background:rgba(255,255,255,.06);border:1px solid var(--glass-bd);box-shadow:var(--glass-hi);backdrop-filter:blur(10px)}
+.lang-switch button.on{background:linear-gradient(135deg,rgba(34,211,238,.55),rgba(59,130,246,.55));color:#fff}
+
+/* کارت‌ها */
+.c,.stat,.lite{
+  background:var(--glass)!important;border:1px solid var(--glass-bd)!important;
+  box-shadow:var(--glass-sh),var(--glass-hi)!important;
+  backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);
+}
+.c{border-radius:22px}
+.c h2{display:flex;align-items:center;gap:8px;color:#BFE9FF;letter-spacing:.1px}
+.stat{border-radius:16px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .c,.stat,.lite,.topbar,.nav{background:rgba(14,32,70,.92)!important}
+}
+
+/* ورودی‌ها و دکمه‌ها */
+input,select,textarea{background:rgba(4,12,32,.38);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 2px 6px rgba(0,0,0,.25);transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--ac2);box-shadow:0 0 0 3px rgba(34,211,238,.22),inset 0 2px 6px rgba(0,0,0,.25)}
+button{
+  background:linear-gradient(180deg,rgba(96,165,250,.95),rgba(37,99,235,.95));
+  box-shadow:0 8px 20px rgba(37,99,235,.35),inset 0 1px 0 rgba(255,255,255,.35);
+  border:1px solid rgba(255,255,255,.18);transition:transform .12s,box-shadow .12s,opacity .12s;
+}
+button:active{transform:scale(.985)}
+button.s{background:rgba(255,255,255,.08);box-shadow:var(--glass-hi);backdrop-filter:blur(12px)}
+button.g{background:linear-gradient(180deg,rgba(52,211,153,.95),rgba(5,150,105,.95));box-shadow:0 8px 20px rgba(16,185,129,.32),inset 0 1px 0 rgba(255,255,255,.35)}
+button.d{background:linear-gradient(180deg,rgba(251,113,133,.95),rgba(225,29,72,.95));box-shadow:0 8px 20px rgba(244,63,94,.3),inset 0 1px 0 rgba(255,255,255,.3)}
+.chip{background:rgba(255,255,255,.07);border:1px solid var(--glass-bd);box-shadow:var(--glass-hi);backdrop-filter:blur(10px)}
+.chip.on{background:linear-gradient(135deg,rgba(34,211,238,.35),rgba(59,130,246,.35))!important;border-color:rgba(34,211,238,.7)}
+.badge{backdrop-filter:blur(6px)}
+.warn-box{background:rgba(251,191,36,.10);backdrop-filter:blur(10px)}
+td{border-bottom-color:rgba(255,255,255,.10)}
+
+/* آیکن‌ها */
+.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+.ic use{pointer-events:none}
+.c h2 .ic{width:20px;height:20px;color:var(--ac2)}
+button .ic{width:19px;height:19px}
+
+/* ناوبری شناور شیشه‌ای */
+.nav{
+  left:12px!important;right:12px!important;bottom:calc(10px + var(--sb))!important;max-width:616px;
+  border:1px solid var(--glass-bd)!important;border-radius:28px;padding:7px 8px!important;
+  background:linear-gradient(145deg,rgba(40,70,130,.62),rgba(12,26,58,.78))!important;
+  backdrop-filter:blur(26px) saturate(180%)!important;-webkit-backdrop-filter:blur(26px) saturate(180%)!important;
+  box-shadow:0 16px 40px rgba(2,8,24,.55),var(--glass-hi)!important;
+  grid-template-columns:1fr 1fr 1.15fr 1fr 1fr!important;align-items:end;
+}
+.nav button{
+  background:transparent!important;box-shadow:none!important;border:0!important;backdrop-filter:none;
+  min-height:54px;color:#9DB8D8;border-radius:18px;gap:3px;transition:color .15s,background .15s;position:relative
+}
+.nav button .ic{width:23px;height:23px;stroke-width:1.6;transition:transform .15s}
+.nav button.on{color:#fff;background:linear-gradient(180deg,rgba(34,211,238,.22),rgba(59,130,246,.10))!important}
+.nav button.on .ic{transform:translateY(-1px);filter:drop-shadow(0 0 7px rgba(34,211,238,.9))}
+.nav button.on::after{content:"";position:absolute;bottom:4px;width:16px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ac2),var(--ac3))}
+.nav button.hub{
+  margin-top:-22px;min-height:64px;border-radius:22px;color:#fff;
+  background:linear-gradient(145deg,rgba(34,211,238,.95),rgba(59,130,246,.95) 55%,rgba(139,92,246,.95))!important;
+  box-shadow:0 12px 28px rgba(34,211,238,.45),inset 0 1px 0 rgba(255,255,255,.5)!important;
+  border:1px solid rgba(255,255,255,.35)!important;
+}
+.nav button.hub .ic{width:27px;height:27px;stroke-width:1.5}
+.nav button.hub.on{filter:brightness(1.1)}
+.nav button.hub.on::after{display:none}
+.nav span:not(.ico){font-size:.64rem;font-weight:700}
+body{padding-bottom:calc(var(--navh) + 34px)!important}
+
+/* تب بیشتر: کاشی‌های آیکنی */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.tiles button{
+  flex-direction:column;gap:8px;min-height:88px;margin:0;padding:10px 2px;border-radius:18px;font-size:.68rem;line-height:1.3;text-align:center;
+  background:var(--glass);border:1px solid var(--glass-bd);box-shadow:var(--glass-sh),var(--glass-hi);color:var(--tx);
+}
+.tiles button .tic{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 14px rgba(0,0,0,.3)}
+.tiles button .tic .ic{width:24px;height:24px}
+.t-a{background:linear-gradient(145deg,#F59E0B,#B45309)}.t-b{background:linear-gradient(145deg,#38BDF8,#2563EB)}
+.t-c{background:linear-gradient(145deg,#34D399,#047857)}.t-d{background:linear-gradient(145deg,#A78BFA,#6D28D9)}
+.t-e{background:linear-gradient(145deg,#FB7185,#BE123C)}.t-f{background:linear-gradient(145deg,#22D3EE,#0E7490)}
+.t-g{background:linear-gradient(145deg,#FBBF24,#D97706)}.t-h{background:linear-gradient(145deg,#94A3B8,#475569)}
+
+/* موتور تریدر ارشد */
+.verdict{border-top:2px solid var(--vc)!important;position:relative;overflow:hidden}
+.verdict::before{content:"";position:absolute;inset:-40% -20% auto auto;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,var(--vc),transparent 68%);opacity:.18;pointer-events:none}
+.vrow{display:flex;align-items:center;gap:14px}
+.ring{width:96px;height:96px;flex:none;filter:drop-shadow(0 0 10px rgba(255,255,255,.12))}
+.ringT{fill:#fff;font-size:28px;font-weight:800;font-family:inherit}
+.vbig{font-size:1.45rem;font-weight:800;line-height:1.2;margin-top:2px}
+.bars{margin-top:12px;display:grid;gap:8px}
+.bars>div{display:grid;grid-template-columns:96px 1fr 28px;align-items:center;gap:8px}
+.bars i{height:8px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden;display:block}
+.bars i b{display:block;height:100%;border-radius:8px}
+.bars em{font-style:normal;font-weight:800;font-size:.8rem;text-align:left}
+.chk{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.82rem}
+.chk:last-of-type{border-bottom:0}
+.chk span{flex:1}.chk b{font-size:.74rem;color:var(--mu);font-weight:700}
+.chk .ic{width:22px;height:22px;padding:3px;border-radius:50%;stroke-width:2.4}
+.chk.ok .ic{color:#052E1A;background:#4ADE80}.chk.no .ic{color:#4C0519;background:#FB7185}.chk.na .ic{color:#E5EDF8;background:rgba(255,255,255,.18)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* احتمال و رأی‌دهنده‌ها */
+.prob{margin-top:12px}
+.prob .pl{display:flex;justify-content:space-between;font-size:.78rem;font-weight:800;margin-bottom:5px}
+.prob .pb{height:10px;border-radius:10px;background:linear-gradient(90deg,#FB7185,#F43F5E);overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.prob .pb i{display:block;height:100%;background:linear-gradient(90deg,#34D399,#4ADE80);border-radius:10px 0 0 10px;margin-inline-start:auto;float:left}
+.vts{margin-top:12px;display:grid;gap:7px}
+.vt{display:grid;grid-template-columns:118px 1fr 22px;align-items:center;gap:8px;font-size:.76rem}
+.vt i{height:6px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;display:block}
+.vt i b{display:block;height:100%;border-radius:6px}
+.vt em{font-style:normal;font-weight:800;text-align:center}.vt.na{opacity:.45}
+
+/* AI / Council card */
+.ai-card{
+  background:linear-gradient(160deg,rgba(30,80,180,.32),rgba(12,40,90,.42))!important;
+  border:1px solid rgba(100,170,255,.35)!important;
+  position:relative;overflow:hidden;
+}
+.ai-card::after{
+  content:"";position:absolute;top:-40%;right:-20%;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(59,140,255,.22),transparent 70%);pointer-events:none;
+}
+
+/* iOS / iPhone polish */
+@supports (-webkit-touch-callout: none) {
+  body { -webkit-overflow-scrolling: touch; }
+  input, select, textarea, button { font-size: 16px !important; } /* prevent iOS zoom */
+  .nav { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .c, .hub-item, .nav button .ico-wrap { -webkit-backdrop-filter: blur(18px) saturate(160%); }
+}
+.safe-pad { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+
+/* Quality score ring helper */
+.q-gate-ok { border-color: rgba(34,197,94,.45) !important; }
+.q-gate-bad { border-color: rgba(244,63,94,.4) !important; }
+
+/* Cleaner dense tables */
+table.qc td { padding: 6px 4px; vertical-align: top; }
+
+
+/* AI Trading Pro: multi-timeframe decision module */
+#proDecisionRoot .ai-card{border-color:rgba(34,211,238,.35)!important}
+#proDecisionRoot textarea{min-height:72px}
+#proDecisionRoot .chips .chip{width:auto;min-width:78px}
+#proDecisionRoot .sg{align-items:center}
+#proDecisionRoot table td:first-child{color:var(--mu);text-align:right}
+#proDecisionRoot table td:last-child{direction:ltr;text-align:left;overflow-wrap:anywhere}
+#proDecisionRoot .warn-box{line-height:1.7}
+@media(max-width:380px){#proDecisionRoot .g2{grid-template-columns:1fr}}
+
+/* ===== v21.2 — iPhone UX ===== */
+html{height:100dvh}
+.nav button{min-height:48px}
+.chip,button.g,button.s,select,input{min-height:44px}
+input[type=checkbox]{min-height:0;width:22px;height:22px}
+input,select,textarea{font-size:16px} /* جلوگیری از زوم خودکار iOS */
+.warn-box{line-height:1.7;word-break:break-word}
+table td:last-child{direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:focus-visible{outline:2px solid #22D3EE;outline-offset:2px}
+
+/* تب ارشد: فرم جداگانهٔ اسکنر چندتایم‌فریم حذف شد؛ از همان نماد/موجودی/ریسک ارشد استفاده می‌شود */
+#proDecisionRoot .ai-card > :not(h2):not(#proStatus){display:none}

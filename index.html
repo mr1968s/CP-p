@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="طراح معامله Pro">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#050E22">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="اسکنر ۱۰ رمزارز برتر، طلا و نفت با تتر، طلای ریال، تکنیکال و تقویم اقتصادی">
+<title>طراح معامله Pro Max</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg0:#061428;--bg1:#0A1F45;--card:rgba(18,42,88,.88);--card2:rgba(12,32,68,.95);
+  --bd:rgba(90,150,255,.22);--tx:#E8F2FF;--mu:#8BA8C8;--hd:#7EC8FF;
+  --ac:#3B8CFF;--ok:#22C55E;--bad:#F43F5E;--warn:#FBBF24;
+  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);
+  --navh:calc(64px + var(--sb));
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg0);height:100%;overflow:hidden;-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--tx);font-family:"Vazirmatn",system-ui,sans-serif;line-height:1.55;
+  background:radial-gradient(1200px 600px at 80% -10%,#123A7A 0%,transparent 55%),
+             radial-gradient(900px 500px at -10% 30%,#0C2A5C 0%,transparent 50%),var(--bg0);
+  height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:none;padding:calc(10px + var(--st)) 12px calc(var(--navh) + 16px);
+  max-width:640px;margin:0 auto;touch-action:manipulation;
+}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{
+  width:40px;height:40px;border-radius:12px;
+  background:linear-gradient(135deg,#3B8CFF,#0EA5E9);
+  display:grid;place-items:center;font-size:18px;font-weight:800;color:#fff;
+  box-shadow:0 6px 18px rgba(59,140,255,.35);
+}
+.brand h1{margin:0;font-size:1.05rem;font-weight:800}
+.brand small{display:block;color:var(--mu);font-size:.7rem;font-weight:600}
+.pill{
+  font-size:.72rem;font-weight:700;padding:6px 10px;border-radius:999px;
+  background:rgba(59,140,255,.15);border:1px solid rgba(59,140,255,.35);color:var(--hd);
+}
+.c{
+  background:var(--card);border:1px solid var(--bd);border-radius:18px;
+  padding:14px;margin-bottom:12px;backdrop-filter:blur(10px);
+  box-shadow:0 8px 24px rgba(0,0,0,.25);
+}
+.c h2{margin:0 0 10px;font-size:.9rem;color:var(--hd);font-weight:700}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{
+  border:1px solid var(--bd);background:rgba(255,255,255,.04);color:var(--tx);
+  border-radius:999px;padding:8px 12px;font-size:.78rem;font-weight:700;
+  font-family:inherit;min-height:36px;width:auto;margin:0;cursor:pointer;
+}
+.chip.on{background:rgba(59,140,255,.25);border-color:var(--ac);color:#fff}
+label{font-size:.78rem;color:var(--mu);display:block;font-weight:600;margin-bottom:4px}
+input,select,textarea{
+  width:100%;background:rgba(255,255,255,.06);color:var(--tx);
+  border:1.5px solid rgba(126,180,255,.28);border-radius:12px;
+  padding:11px 12px;font-size:16px;font-weight:700;font-family:inherit;outline:none;
+}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath fill='%238BA8C8' d='M1.41 0L6 4.58 10.59 0 12 1.41l-6 6-6-6z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 12px center;padding-left:32px}
+textarea{height:78px;direction:ltr;text-align:left;resize:vertical;font-weight:600}
+button{
+  -webkit-appearance:none;appearance:none;width:100%;border:0;border-radius:14px;
+  padding:13px 14px;font-size:14.5px;font-weight:800;font-family:inherit;
+  min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(180deg,#4A9BFF,#2563EB);color:#fff;margin-top:10px;cursor:pointer;
+}
+button:active{opacity:.88}button:disabled{opacity:.45;pointer-events:none}
+button.s{background:rgba(255,255,255,.06);border:1px solid var(--bd);color:var(--tx)}
+button.g{background:linear-gradient(180deg,#34D399,#059669)}
+button.d{background:linear-gradient(180deg,#FB7185,#E11D48)}
+.mu{color:var(--mu);font-size:.78rem}
+.big{font-size:1.2rem;font-weight:800;margin:4px 0}
+.G{color:#4ADE80}.R{color:#FB7185}.Y{color:#FBBF24}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.68rem;font-weight:800}
+.badge.up{background:rgba(34,197,94,.18);color:#4ADE80}
+.badge.dn{background:rgba(244,63,94,.18);color:#FB7185}
+.badge.flat{background:rgba(251,191,36,.15);color:#FBBF24}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+td{padding:7px 0;border-bottom:1px solid var(--bd)}td:last-child{text-align:left;direction:ltr;font-weight:700}
+.sg{font-size:.8rem;padding:5px 0;display:flex;justify-content:space-between;gap:8px}
+.rank-item{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 0;border-bottom:1px solid var(--bd);
+}
+.rank-item:last-child{border-bottom:0}
+.warn-box{
+  margin-top:8px;padding:10px 12px;border-radius:12px;font-size:.78rem;font-weight:600;
+  background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);color:#FDE68A;
+}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.stat{
+  background:rgba(255,255,255,.04);border:1px solid var(--bd);border-radius:12px;
+  padding:10px 8px;text-align:center;
+}
+.stat b{display:block;font-size:.95rem;margin-top:2px}
+.stat span{font-size:.68rem;color:var(--mu);font-weight:600}
+.panel{display:none}.panel.on{display:block}
+.nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  background:rgba(6,20,40,.92);backdrop-filter:blur(16px);
+  border-top:1px solid var(--bd);padding:6px 6px calc(6px + var(--sb));
+  display:grid;grid-template-columns:repeat(5,1fr);gap:2px;max-width:640px;margin:0 auto;
+}
+.nav button{
+  margin:0;min-height:52px;padding:6px 2px;border-radius:12px;background:transparent;
+  border:0;color:var(--mu);flex-direction:column;gap:2px;font-size:.65rem;font-weight:700;
+  width:100%;
+}
+.nav button.on{color:#fff;background:rgba(59,140,255,.18)}
+.nav .ico{font-size:1.15rem;line-height:1}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.chk-row{margin-top:10px;display:flex;gap:10px;align-items:center}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--ac)}
+.hero{
+  display:grid;grid-template-columns:1.2fr .8fr;gap:10px;margin-bottom:12px;
+}
+@media(max-width:420px){.hero{grid-template-columns:1fr}.g3{grid-template-columns:1fr 1fr}}
+.lite{background:var(--card2)}
+#msg,#scanMsg,#cmdMsg,#calMsg,#irMsg{font-weight:600;margin-top:8px;font-size:.82rem;min-height:1.2em}
+.nav{grid-template-columns:repeat(5,1fr)!important;transform:translateZ(0);-webkit-transform:translateZ(0);will-change:transform;z-index:1000;touch-action:manipulation}
+.nav button{font-size:.68rem!important}.nav .ico{font-size:1.2rem!important}
+.subnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.subnav .chip{margin:0}
+.seg-panel{display:none}.seg-panel.on{display:block}
+.lw{direction:ltr;border-radius:12px;overflow:hidden;border:1px solid var(--bd)}
+#cTf,#cInd{margin:6px 0 2px}.chip.on{background:rgba(59,140,255,.25)}
+#tvBox{height:560px;border-radius:12px;overflow:hidden;border:1px solid var(--bd);display:none}
+#cMsg,#pMsg{font-weight:600;margin-top:8px;font-size:.82rem;min-height:1.2em}
+
+.lang-switch{display:flex;background:rgba(0,0,0,.25);border:1px solid var(--bd);border-radius:999px;overflow:hidden}
+.lang-switch button{margin:0;min-height:32px;padding:4px 10px;width:auto;border-radius:0;background:transparent;border:0;color:var(--mu);font-size:.72rem;font-weight:800}
+.lang-switch button.on{background:rgba(59,140,255,.35);color:#fff}
+</style>
+<link rel="stylesheet" href="glass.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-scan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".16"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol><symbol id="i-analyze" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="currentColor" fill-opacity=".16"/><path d="M7 15l3.5-4 3 2.5L18 8"/><path d="M15 8h3v3"/></symbol><symbol id="i-master" viewBox="0 0 24 24"><path d="M12 2.8l7.6 4.4v8.6L12 20.2l-7.6-4.4V7.2z" fill="currentColor" fill-opacity=".16"/><path d="M12 7.5l1.5 3.5 3.5 1.5-3.5 1.5L12 17.5l-1.5-3.5L7 12.5 10.5 11z"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M7 4v3M7 14v4M12 3v5M12 15v6M17 6v3M17 16v3"/><rect x="5" y="7" width="4" height="7" rx="1" fill="currentColor" fill-opacity=".16"/><rect x="10" y="8" width="4" height="7" rx="1" fill="currentColor" fill-opacity=".16"/><rect x="15" y="9" width="4" height="7" rx="1" fill="currentColor" fill-opacity=".16"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2.2" fill="currentColor" fill-opacity=".16"/><rect x="13.5" y="3.5" width="7" height="7" rx="2.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2.2" fill="currentColor" fill-opacity=".16"/></symbol><symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.8 18a2 2 0 001.7 3h11a2 2 0 001.7-3L14 9V3" fill="currentColor" fill-opacity=".16"/><path d="M7.5 15h9"/></symbol><symbol id="i-gold" viewBox="0 0 24 24"><path d="M3 17l2.5-6h13L21 17z" fill="currentColor" fill-opacity=".16"/><path d="M7 11l1.3-4h7.4L17 11"/><path d="M9 14h6"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5" fill="currentColor" fill-opacity=".16"/><path d="M8 3v4M16 3v4M3.5 10h17"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".16"/><circle cx="12" cy="12" r="5.5"/><path d="M12 9.5v5M10 11l2-1.5 2 1.5"/></symbol><symbol id="i-stocks" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M4 16l5-5 3.5 3L20 6" /><path d="M15 6h5v5"/><path d="M4 16l5-5 3.5 3L20 6V20H4z" fill="currentColor" fill-opacity=".16" stroke="none"/></symbol><symbol id="i-journal" viewBox="0 0 24 24"><path d="M5 4.5A2.5 2.5 0 017.5 2H19v17H7.5A2.5 2.5 0 005 21.5z" fill="currentColor" fill-opacity=".16"/><path d="M5 4.5v17M9 7h6M9 11h4"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><rect x="4.5" y="2.8" width="15" height="18.4" rx="3.5" fill="currentColor" fill-opacity=".16"/><rect x="7.5" y="5.8" width="9" height="4" rx="1"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01M16 17.5h.01" stroke-width="2.4"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".16"/><path d="M9.6 9.4a2.5 2.5 0 114 2c-.9.6-1.6 1.1-1.6 2.1M12 17.2h.01" stroke-width="2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol><symbol id="i-dash" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z" fill="currentColor" fill-opacity=".16"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".16"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 102.6-6.1"/><path d="M3.5 4.5v4h4"/><path d="M12 7.5V12l3 2" /></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M9 5l-7 7 7 7M2 12h20"/></symbol></defs></svg>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="logo"><svg viewBox="0 0 32 32" fill="none"><path d="M9 6v4M9 20v5M16 4v5M16 18v8M23 8v3M23 19v4" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="6.5" y="10" width="5" height="10" rx="1.6" fill="#fff" fill-opacity=".95"/><rect x="13.5" y="9" width="5" height="9" rx="1.6" fill="#7CF3C4"/><rect x="20.5" y="11" width="5" height="8" rx="1.6" fill="#fff" fill-opacity=".95"/></svg></div>
+    <div>
+      <h1>طراح معامله Pro</h1>
+      <small data-i18n="app_sub">کریپتو · سهام · کالا · آزمایشی</small>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px">
+    <div class="lang-switch" id="langSwitch" title="Language">
+      <button type="button" id="langFa" class="on" onclick="TXI18n.setLang('fa')">فا</button>
+      <button type="button" id="langEn" onclick="TXI18n.setLang('en')">EN</button>
+    </div>
+    <div class="pill" id="livePill" data-i18n="online">آنلاین</div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="c" style="margin:0">
+    <h2 style="margin:0 0 6px" data-i18n="market_status">وضعیت بازار</h2>
+    <div id="homeCtx" class="mu">در حال آماده‌سازی زمینه…</div>
+  </div>
+  <div class="c" style="margin:0">
+    <h2 style="margin:0 0 6px" data-i18n="news_risk">ریسک خبری</h2>
+    <div id="homeCal" class="mu">بارگذاری تقویم…</div>
+  </div>
+</div>
+
+<!-- SCAN -->
+<div class="panel on" id="panel-scan">
+  <div class="c">
+    <h2>🔍 <span data-i18n="scan_title">اسکنر بازار</span></h2>
+    <div class="mu"><span data-i18n="scan_desc">رتبه‌بندی نسبی رمزارز، کالا و زمینهٔ تکنیکال + مشتقه + تقویم. تضمین سود نیست.</span></div>
+    <div class="g2" style="margin-top:10px">
+      <div>
+        <label data-i18n="timeframe">تایم‌فریم</label>
+        <select id="scanTf">
+          <option value="15m">۱۵ دقیقه</option>
+          <option value="1h" selected>۱ ساعت</option>
+          <option value="4h">۴ ساعت</option>
+          <option value="1d">روزانه</option>
+        </select>
+      </div>
+      <div>
+        <label data-i18n="market">بازار</label>
+        <select id="scanMode">
+          <option value="both" selected>اسپات + فیوچرز</option>
+          <option value="spot">فقط اسپات</option>
+          <option value="fut">فقط فیوچرز</option>
+        </select>
+      </div>
+    </div>
+    <label style="margin-top:10px" data-i18n="symbols">نمادها</label>
+    <textarea id="scanList" dir="ltr">BTCUSDT,ETHUSDT,BNBUSDT,XRPUSDT,SOLUSDT,TRXUSDT,DOGEUSDT,ADAUSDT,LINKUSDT,AVAXUSDT,XAUUSDT,PAXGUSDT,XAUTUSDT,XAGUSDT,CLUSDT,BZUSDT,COPPERUSDT</textarea>
+    <div class="chips">
+      <button type="button" class="chip on" onclick="setPreset('all',this)" data-fa="همه ۴ دسته" data-en="All 4 sets">همه ۴ دسته</button>
+      <button type="button" class="chip" onclick="setPreset('top10',this)" data-i18n="preset_top10">۱۰ برتر</button>
+      <button type="button" class="chip" onclick="setPreset('cmd',this)" data-i18n="preset_cmd">طلا+نفت</button>
+      <button type="button" class="chip" onclick="setPreset('mix',this)" data-i18n="preset_mix">رمزارز+کالا</button>
+      <button type="button" class="chip" onclick="setPreset('metals',this)" data-i18n="preset_metals">فلزات</button>
+    </div>
+    <button type="button" class="g" id="btnScan" onclick="runScan()">🚀 <span data-i18n="btn_scan">اسکن و رتبه‌بندی</span></button>
+    <div id="scanMsg"></div>
+  </div>
+  <div id="rankOut"></div>
+  <div id="corrOut"></div>
+  <div class="c lite"><h2>📰 <span data-i18n="context">زمینه</span></h2><div id="ctxOut" class="mu">پس از اسکن…</div></div>
+</div>
+
+<!-- COMMODITIES -->
+<div class="panel" id="panel-cmd">
+  <div class="c lite" style="padding:8px 12px"><button type="button" class="s" style="margin:0;min-height:40px" onclick="__goTab('more')" data-i18n="back_more">← بیشتر</button></div>
+  <div class="c">
+    <h2>🥇 <span data-i18n="cmd_title">طلا و نفت (با تتر)</span></h2>
+    <div class="mu">جفت‌های TradFi روی صرافی‌ها: طلای جهانی، توکن طلا، نقره، نفت WTI و برنت.</div>
+    <div class="g2" style="margin-top:10px">
+      <div>
+        <label data-i18n="timeframe">تایم‌فریم</label>
+        <select id="cmdTf">
+          <option value="15m">۱۵م</option>
+          <option value="1h" selected>۱س</option>
+          <option value="4h">۴س</option>
+          <option value="1d">۱ر</option>
+        </select>
+      </div>
+      <div>
+        <label>گروه</label>
+        <select id="cmdList">
+          <option value="core" selected>طلا + نفت اصلی</option>
+          <option value="metals">فلزات</option>
+          <option value="energy">انرژی</option>
+        </select>
+      </div>
+    </div>
+    <button type="button" class="g" id="btnCmd" onclick="runCmdScan()">📡 <span data-i18n="btn_cmd">تحلیل کالاها</span></button>
+    <div id="cmdMsg"></div>
+  </div>
+  <div id="cmdOut"></div>
+</div>
+
+<!-- CALENDAR -->
+<div class="panel" id="panel-cal">
+  <div class="c lite" style="padding:8px 12px"><button type="button" class="s" style="margin:0;min-height:40px" onclick="__goTab('more')" data-i18n="back_more">← بیشتر</button></div>
+  <div class="c">
+    <h2>📅 <span data-i18n="cal_title">تقویم و فاندامنتال</span></h2>
+    <div class="mu">CPI · NFP · نرخ بهره/FOMC · GDP و رویدادهای High. روی امتیاز، اطمینان و پیشنهاد معامله اعمال می‌شود.</div>
+    <button type="button" class="g" id="btnCal" onclick="loadCalendar(true)">📡 <span data-i18n="btn_cal">به‌روزرسانی تقویم</span></button>
+    <div id="calMsg"></div>
+  </div>
+  <div id="calRisk"></div>
+  <div id="calOut"></div>
+</div>
+
+<!-- IRAN GOLD -->
+<div class="panel" id="panel-ir">
+  <div class="c lite" style="padding:8px 12px"><button type="button" class="s" style="margin:0;min-height:40px" onclick="__goTab('more')" data-i18n="back_more">← بیشتر</button></div>
+  <div class="c">
+    <h2>🇮🇷 <span data-i18n="ir_title">طلای ایران</span></h2>
+    <div class="mu">نرخ لحظه‌ای ۱۸ عیار، مثقال و سکه از منابع عمومی بازار آزاد. برای تحلیل کندلی تاریخچه را در تک‌نماد وارد کنید.</div>
+    <button type="button" class="g" id="btnIr" onclick="loadIranGold()">📡 <span data-i18n="btn_ir">دریافت نرخ ایران</span></button>
+    <div id="irMsg"></div>
+  </div>
+  <div id="irOut"></div>
+</div>
+
+<!-- SINGLE -->
+<div class="panel" id="panel-single">
+  <div class="c">
+    <h2>📈 <span data-i18n="analyze_title">تحلیل تک‌نماد</span></h2>
+    <div class="g2">
+      <div>
+        <label data-i18n="symbol">نماد</label>
+        <input id="sym" value="BTCUSDT" dir="ltr" list="symList" autocomplete="off">
+        <datalist id="symList">
+          <option value="BTCUSDT"><option value="ETHUSDT"><option value="BNBUSDT">
+          <option value="XRPUSDT"><option value="SOLUSDT"><option value="TRXUSDT">
+          <option value="DOGEUSDT"><option value="ADAUSDT"><option value="LINKUSDT"><option value="AVAXUSDT">
+          <option value="PAXGUSDT"><option value="XAUUSDT"><option value="XAGUSDT">
+          <option value="CLUSDT"><option value="BZUSDT"><option value="COPPERUSDT">
+        </datalist>
+      </div>
+      <div>
+        <label data-i18n="timeframe">تایم‌فریم</label>
+        <select id="tf">
+          <option value="15m">۱۵م</option>
+          <option value="1h" selected>۱س</option>
+          <option value="4h">۴س</option>
+          <option value="1d">۱ر</option>
+        </select>
+      </div>
+    </div>
+    <label style="margin-top:10px" data-i18n="manual_candles">کندل دستی (اختیاری)</label>
+    <textarea id="data" dir="ltr" placeholder="JSON یا CSV"></textarea>
+    <div class="g2">
+      <div><label data-i18n="balance">موجودی</label><input id="bal" type="number" value="1000"></div>
+      <div><label data-i18n="risk_pct">ریسک ٪</label><input id="risk" type="number" value="1" step="0.1"></div>
+    </div>
+    <div class="g2" style="margin-top:8px">
+      <div><label data-i18n="max_lev">حداکثر اهرم</label><input id="maxl" type="number" value="10"></div>
+      <div class="chk-row" style="margin-top:22px"><input id="ar" type="checkbox"><span class="mu" style="color:var(--tx);font-weight:700"><span data-i18n="auto_60">آپدیت ۶۰ث</span></span></div>
+    </div>
+    <button type="button" class="g" id="btnAuto" onclick="autoSingle()">📡 <span data-i18n="btn_auto">دریافت و تحلیل کامل</span></button>
+    <button type="button" class="s" onclick="runSingle()"><span data-i18n="btn_manual">تحلیل از داده دستی</span></button>
+    <div id="msg"></div>
+  </div>
+  <div id="out"></div>
+  <div class="c">
+    <h2>🧪 <span data-i18n="backtest">بک‌تست ساده</span></h2>
+    <div class="g2">
+      <div><label data-i18n="min_score">حداقل امتیاز</label><input id="btMin" type="number" value="3"></div>
+      <div><label data-i18n="warmup">Warm-up</label><input id="btWarm" type="number" value="80"></div>
+    </div>
+    <button type="button" class="s" onclick="runBacktest()"><span data-i18n="run_bt">اجرای بک‌تست</span></button>
+    <div id="btr"></div>
+  </div>
+</div>
+
+<!-- MORE HUB -->
+<div class="panel" id="panel-master">
+  <div id="masterRoot"></div>
+  <div id="proDecisionRoot"></div>
+</div>
+<div class="panel" id="panel-tools">
+  <div id="toolsRoot"></div>
+  <div id="qcSettings"></div>
+  <div class="c"><button type="button" class="s" onclick="__goTab('more')"><svg class="ic"><use href="#i-back"/></svg> <span data-fa="بازگشت" data-en="Back">بازگشت</span></button></div>
+</div>
+<div class="panel" id="panel-more">
+  <div class="c">
+    <h2><svg class="ic"><use href="#i-more"/></svg> <span data-i18n="more_title">امکانات بیشتر</span></h2>
+    <div class="mu"><span data-i18n="more_desc">کالا، تقویم اقتصادی، طلای ایران، سهام/فارکس، ژورنال و راهنما.</span></div>
+    <div class="tiles">
+      <button type="button" onclick="__goTab('paper')"><span class="tic t-c"><svg class="ic"><use href="#i-flask"/></svg></span><span data-fa="آزمایشی" data-en="Paper">آزمایشی</span></button>
+      <button type="button" onclick="__goTab('cmd')"><span class="tic t-g"><svg class="ic"><use href="#i-gold"/></svg></span><span data-i18n="gold_oil">طلا و نفت</span></button>
+      <button type="button" onclick="__goTab('cal')"><span class="tic t-b"><svg class="ic"><use href="#i-cal"/></svg></span><span data-i18n="calendar">تقویم خبری</span></button>
+      <button type="button" onclick="__goTab('ir')"><span class="tic t-a"><svg class="ic"><use href="#i-coin"/></svg></span><span data-i18n="iran_gold">طلای ایران</span></button>
+      <button type="button" onclick="__goTab('stocks')"><span class="tic t-d"><svg class="ic"><use href="#i-stocks"/></svg></span><span data-i18n="stocks_fx">سهام و فارکس</span></button>
+      <button type="button" onclick="__goTab('tools')"><span class="tic t-f"><svg class="ic"><use href="#i-calc"/></svg></span><span data-fa="ابزارها" data-en="Tools">ابزارها</span></button>
+      <button type="button" onclick="__goTab('journal')"><span class="tic t-e"><svg class="ic"><use href="#i-journal"/></svg></span><span data-i18n="journal">ژورنال</span></button>
+      <button type="button" onclick="document.getElementById('helpBox').scrollIntoView({behavior:'smooth'})"><span class="tic t-h"><svg class="ic"><use href="#i-help"/></svg></span><span data-i18n="help">راهنما</span></button>
+    </div>
+  </div>
+  <div class="c" id="helpBox">
+    <h2>⚙️ <span data-i18n="features_limits">امکانات و حدود</span></h2>
+    <p class="mu"><b style="color:var(--tx)">انجام می‌شود:</b> اسکن رمزارز و کالا، تحلیل تکنیکال چنداندیکاتوره، فاندینگ/OI، Fear&amp;Greed، تقویم CPI/NFP/FOMC، نمودار کندلی + TradingView، معامله آزمایشی با سود/زیان واقعی‌نما، سهام و فارکس (Twelve Data)، ژورنال محلی.</p>
+    <p class="mu"><b style="color:var(--tx)">انجام نمی‌شود:</b> تضمین سود، سفارش زنده روی صرافی (نیازمند سرور امن؛ کلید API در مرورگر ذخیره نمی‌شود)، پوشش کامل اخبار ژئوپلیتیک.</p>
+  </div>
+  <div class="c lite">
+    <h2 data-i18n="quick_guide">راهنمای سریع</h2>
+    <div class="sg"><span>۱. اسکنر را بزنید و بهترین رتبه را باز کنید</span><b class="G">رتبه</b></div>
+    <div class="sg"><span>۲. تقویم را برای خبرهای High چک کنید</span><b class="Y">خبر</b></div>
+    <div class="sg"><span>۳. نمودار + پلان SL/TP را ببینید</span><b class="G">پلان</b></div>
+    <div class="sg"><span>۴. در آزمایشی پوزیشن را تست کنید</span><b class="Y">تست</b></div>
+    <div class="sg"><span>۵. ریسک ۱٪ و حد ضرر را جدی بگیرید</span><b class="R">حفظ</b></div>
+  </div>
+</div>
+
+
+<!-- STOCKS -->
+<div class="panel" id="panel-stocks">
+  <div class="c">
+    <h2>📈 <span data-i18n="stocks_title">سهام و فارکس</span></h2>
+    <div class="mu">برای سهام آمریکا و جفت‌ارزها کلید رایگان Twelve Data لازم است (حدود ۸ درخواست/دقیقه). رمزارز و طلا/نفت بدون کلید کار می‌کنند.</div>
+    <label style="margin-top:10px">API Key</label>
+    <input id="tdk" dir="ltr" autocapitalize="off" autocomplete="off" placeholder="کلید از twelvedata.com">
+    <div class="g2" style="margin-top:10px">
+      <div><label data-i18n="symbol">نماد</label><input id="stSym" value="AAPL" dir="ltr" list="stList"></div>
+      <div><label data-i18n="timeframe">تایم‌فریم</label>
+        <select id="stTf"><option>15m</option><option selected>1h</option><option>4h</option><option>1d</option></select>
+      </div>
+    </div>
+    <datalist id="stList">
+      <option value="AAPL"><option value="MSFT"><option value="NVDA"><option value="TSLA">
+      <option value="AMZN"><option value="GOOGL"><option value="META"><option value="EUR/USD">
+      <option value="GBP/USD"><option value="USD/JPY"><option value="XAU/USD">
+    </datalist>
+    <div class="chips">
+      <button type="button" class="chip" onclick="document.getElementById('stSym').value='AAPL'">AAPL</button>
+      <button type="button" class="chip" onclick="document.getElementById('stSym').value='NVDA'">NVDA</button>
+      <button type="button" class="chip" onclick="document.getElementById('stSym').value='TSLA'">TSLA</button>
+      <button type="button" class="chip" onclick="document.getElementById('stSym').value='EUR/USD'">EURUSD</button>
+      <button type="button" class="chip" onclick="document.getElementById('stSym').value='XAU/USD'">طلا</button>
+    </div>
+    <button type="button" class="g" onclick="analyzeStock()">📡 <span data-i18n="btn_stock">دریافت و تحلیل سهام/فارکس</span></button>
+    <div id="stMsg"></div>
+  </div>
+  <div id="stOut"></div>
+  <div class="c lite"><button type="button" class="s" onclick="__goTab('more')" data-i18n="back_more">← بیشتر</button></div>
+</div>
+
+<!-- JOURNAL -->
+<div class="panel" id="panel-journal">
+  <div class="c">
+    <h2>📒 <span data-i18n="journal_title">ژورنال معاملات</span></h2>
+    <div class="mu">ثبت دستی معاملات واقعی یا یادداشت‌ها. داده فقط روی همین دستگاه ذخیره می‌شود.</div>
+    <div class="g2">
+      <div><label data-i18n="symbol">نماد</label><input id="jSym" dir="ltr" placeholder="BTCUSDT"></div>
+      <div><label>جهت</label><select id="jDir"><option value="1">لانگ</option><option value="-1">شورت</option></select></div>
+      <div><label>ورود</label><input id="jEntry" type="number" step="any" dir="ltr"></div>
+      <div><label>خروج</label><input id="jExit" type="number" step="any" dir="ltr"></div>
+      <div><label>حجم / مارجین</label><input id="jQty" type="number" step="any" dir="ltr"></div>
+      <div><label>نتیجه (USDT)</label><input id="jPl" type="number" step="any" dir="ltr" placeholder="خودکار اگر خروج باشد"></div>
+    </div>
+    <label style="margin-top:8px">یادداشت</label>
+    <textarea id="jNote" placeholder="دلیل ورود، احساس، درس…" style="height:60px;direction:rtl;text-align:right"></textarea>
+    <button type="button" class="g" onclick="addJournal()">💾 <span data-i18n="save_journal">ثبت در ژورنال</span></button>
+    <div id="jMsg"></div>
+  </div>
+  <div id="jList"></div>
+  <div class="c"><button type="button" class="s" onclick="exportJournal()">📤 <span data-i18n="export_csv">خروجی CSV</span></button>
+  <button type="button" class="d" onclick="clearJournal()">🧹 <span data-i18n="clear_journal">پاک کردن ژورنال</span></button></div>
+  <div class="c lite"><button type="button" class="s" onclick="__goTab('more')" data-i18n="back_more">← بیشتر</button></div>
+</div>
+
+<!-- CHART -->
+<div class="panel" id="panel-chart">
+  <div class="c">
+    <h2>📊 <span data-i18n="chart_title">نمودار کندلی</span></h2>
+    <div class="g2">
+      <div><label data-i18n="symbol">نماد</label><input id="cSym" value="BTCUSDT" dir="ltr" list="symList" autocomplete="off"></div>
+      <div><label data-i18n="chart_type">نوع نمودار</label><select id="cMode"><option value="smart">هوشمند (با پلان معامله)</option><option value="tv">TradingView کامل</option></select></div>
+    </div>
+    <div class="chips" id="cTf"><button type="button" class="chip" data-tf="15m">۱۵م</button><button type="button" class="chip on" data-tf="1h">۱س</button><button type="button" class="chip" data-tf="4h">۴س</button><button type="button" class="chip" data-tf="1d">۱ر</button></div>
+    <div id="cTools">
+      <div class="chips" id="cInd"><button type="button" class="chip on" data-ind="ema">EMA</button><button type="button" class="chip" data-ind="bb">بولینگر</button><button type="button" class="chip on" data-ind="vol">حجم</button><button type="button" class="chip on" data-ind="lv">پلان و S/R</button></div>
+      <div class="g2" style="margin-top:6px">
+        <div><label data-i18n="panel_bottom">پنل پایین</label><select id="cSub"><option value="rsi">RSI</option><option value="macd">MACD</option><option value="none">بدون</option></select></div>
+        <div class="chk-row" style="margin-top:22px"><input id="cLive" type="checkbox"><span class="mu" style="color:var(--tx);font-weight:700"><span data-i18n="live_15">زنده ۱۵ث</span></span></div>
+      </div>
+      <div class="chips"><button type="button" class="chip" id="cTool">➖ خط افقی</button><button type="button" class="chip" id="cClear">🗑 پاک‌کردن خطوط</button><button type="button" class="chip" id="cReload">🔄 بازخوانی</button></div>
+    </div>
+    <div id="cMsg"></div>
+  </div>
+  <div id="smartBox">
+    <div id="lwLeg" class="mu" dir="ltr" style="margin:0 0 6px;min-height:1.3em;font-size:.72rem"></div>
+    <div id="lwMain" class="lw" style="height:360px"></div>
+    <div id="lwSub" class="lw" style="height:110px;margin-top:4px"></div>
+    <div class="c" style="margin-top:12px"><div id="cPlan" class="mu">پس از بارگذاری، ورود/SL/TP پیشنهادی روی نمودار رسم می‌شود.</div>
+      <div class="g2"><button type="button" class="s" onclick="paperFor(document.getElementById('cSym').value,null)">🧪 معامله آزمایشی</button><button type="button" class="s" onclick="__goTab('single')">📈 تحلیل کامل</button></div></div>
+  </div>
+  <div id="tvBox"></div>
+</div>
+
+<!-- PAPER -->
+<div class="panel" id="panel-paper">
+  <div class="txGuard"></div>
+  <div class="c">
+    <h2>🧪 معامله آزمایشی (بدون پول واقعی)</h2>
+    <div id="pStats"></div><div id="pEq"></div>
+    <div class="mu" style="margin-top:8px">برنامه پیشنهاد می‌دهد، شما با موجودی مجازی ثبت می‌کنید. SL/TP، خروج پله‌ای (۵۰/۳۰/۲۰٪)، SL به ورود بعد از TP1، لیکویید و کارمزد شبیه‌سازی می‌شود. نتایج را با ریسک واقعی یکی نگیرید.</div>
+  </div>
+  <div class="c">
+    <h2>🎯 پیشنهاد برنامه</h2>
+    <div class="g2">
+      <div><label data-i18n="symbol">نماد</label><input id="pSym" value="BTCUSDT" dir="ltr" list="symList" autocomplete="off"></div>
+      <div><label data-i18n="timeframe">تایم‌فریم</label><select id="pTf"><option value="5m">۵م</option><option value="15m">۱۵م</option><option value="1h" selected>۱س</option><option value="4h">۴س</option><option value="1d">۱ر</option></select></div>
+    </div>
+    <button type="button" class="g" id="pBtn" onclick="getPaperPlan()">🎯 دریافت پیشنهاد برنامه</button>
+    <div id="pMsg"></div>
+  </div>
+  <div id="pPlan"></div>
+  <div class="c"><h2>📂 معاملات باز</h2><div id="pPos"></div></div>
+  <div class="c"><h2>📜 تاریخچه</h2><div id="pHist"></div></div>
+  <div class="c lite">
+    <h2>⚙️ تنظیمات حساب آزمایشی</h2>
+    <div class="g2"><div><label>موجودی اولیه</label><input id="pStart" type="number" value="1000"></div><div><label>ریسک ٪ هر معامله</label><input id="pRisk" type="number" step="0.1" value="1" onchange="__pp.set()"></div></div>
+    <div class="g3" style="margin-top:8px"><div><label data-i18n="max_lev">حداکثر اهرم</label><input id="pMaxl" type="number" value="5" onchange="__pp.set()"></div><div><label>کارمزد اسپات ٪</label><input id="pFeeS" type="number" step="0.01" value="0.1" onchange="__pp.set()"></div><div><label>کارمزد فیوچرز ٪</label><input id="pFeeF" type="number" step="0.01" value="0.05" onchange="__pp.set()"></div></div>
+    <button type="button" class="d" onclick="__pp.reset()">♻️ ریست حساب آزمایشی</button>
+  </div>
+</div>
+
+<div id="installBar" style="display:none;position:fixed;inset-inline:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(10,108,240,.92);color:#fff;font-weight:700;font-size:.85rem;box-shadow:0 6px 24px rgba(0,0,0,.35)"><span data-fa="نصب اپلیکیشن روی صفحه اصلی" data-en="Install app on home screen">نصب اپلیکیشن روی صفحه اصلی</span><span><button type="button" onclick="installPWA()" style="background:#fff;color:#0A4FB8;border:0;border-radius:10px;padding:6px 14px;font-weight:800;font-family:inherit">نصب</button> <button type="button" onclick="document.getElementById('installBar').style.display='none'" aria-label="close" style="background:transparent;color:#fff;border:0;font-size:1.1rem;font-family:inherit">✕</button></span></div>
+<nav class="nav" id="mainNav">
+  <button type="button" class="on" data-tab="scan"><svg class="ic"><use href="#i-scan"/></svg><span data-i18n="nav_scan">اسکن</span></button>
+  <button type="button" data-tab="single"><svg class="ic"><use href="#i-analyze"/></svg><span data-i18n="nav_analyze">تحلیل</span></button>
+  <button type="button" class="hub" data-tab="master"><svg class="ic"><use href="#i-master"/></svg><span data-fa="ارشد" data-en="Master">ارشد</span></button>
+  <button type="button" data-tab="chart"><svg class="ic"><use href="#i-chart"/></svg><span data-i18n="nav_chart">نمودار</span></button>
+  <button type="button" data-tab="more"><svg class="ic"><use href="#i-more"/></svg><span data-i18n="nav_more">بیشتر</span></button>
+</nav>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+<script src="onchain.js"></script>
+<script src="orderbook.js"></script>
+<script src="extras.js"></script>
+<script src="calc.js"></script>
+<script src="structure.js"></script>
+<script src="quality.js"></script>
+<script src="master.js"></script>
+<script src="mtf-confluence.js"></script>
+<script src="pro.js"></script>
+<script src="correlation.js"></script>
+<script src="chart.js"></script>
+<script src="paper-engine.js"></script>
+<script src="paper.js"></script>
+<script>
+/* ناوبری پایین + تب بیشتر از برند */
+(function () {
+  function go(tab) {
+    document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('on'); });
+    document.querySelectorAll('#mainNav button').forEach(function (b) { b.classList.remove('on'); });
+    var panel = document.getElementById('panel-' + tab);
+    if (panel) panel.classList.add('on');
+    var primary = {scan:1, single:1, master:1, chart:1, more:1};
+    var moreTabs = {cmd:1, cal:1, ir:1, stocks:1, journal:1, tools:1, paper:1, more:1};
+    var navTab = primary[tab] ? tab : (moreTabs[tab] ? 'more' : tab);
+    var btn = document.querySelector('#mainNav button[data-tab="' + navTab + '"]');
+    if (btn) btn.classList.add('on');
+    if (tab === 'chart' && window.__chartShow) window.__chartShow();
+    if (tab === 'paper' && window.__paperShow) window.__paperShow();
+    if (tab === 'journal' && window.renderJournal) window.renderJournal();
+    if (window.TXExtra) window.TXExtra.onTab(tab);
+    if (tab === 'master' && window.TXMaster) window.TXMaster.onShow();
+    if (tab === 'tools' && window.TXQuality) {
+      var qs = document.getElementById('qcSettings');
+      if (qs && !qs.dataset.ready) { qs.innerHTML = TXQuality.buildSettingsHTML(); TXQuality.wireSettings(); qs.dataset.ready = '1'; }
+    }
+    var hero = document.querySelector('.hero'); if (hero) hero.style.display = (tab === 'scan') ? '' : 'none';
+    document.body.scrollTo({ top: 0 });
+  }
+  document.querySelectorAll('#mainNav button').forEach(function (b) {
+    b.addEventListener('click', function () { go(b.getAttribute('data-tab')); });
+  });
+  /* دسترسی به راهنما با لمس لوگو */
+  var logo = document.querySelector('.logo');
+  if (logo) logo.addEventListener('click', function () { go('more'); });
+  window.__goTab = go;
+})();
+</script>
+</body>
+</html>
